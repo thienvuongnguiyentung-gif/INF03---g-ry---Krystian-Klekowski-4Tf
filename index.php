@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Korona gór polskich</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <header id="naglowek1">
+        <img src="logo.png" alt="Logo">
+    </header>
+    <header id="naglowek2">
+        <h1>Korona Gór Polskich</h1>
+    </header>
+    <main>
+        <?php
+        $polaczenie = mysqli_connect("localhost", "root", "", "korona");
+        $zapytanie1 = "SELECT id, nazwa FROM szczyty ORDER BY wysokosc DESC";
+        $wynik1 = mysqli_query($polaczenie, $zapytanie1);
+        while ($wiersz = mysqli_fetch_array($wynik1)) {
+            echo "<span><a href='szczyty.php?id=" . $wiersz['id'] . "'>" . $wiersz['nazwa'] . "</a></span>";
+        }
+        mysqli_close($polaczenie);
+        ?>
+    </main>
+    <section>
+        <?php
+        $polaczenie = mysqli_connect("localhost", "root", "", "korona");
+        $zapytanie2 = "SELECT plik, nazwa FROM szczyty LIMIT 10";
+        $wynik2 = mysqli_query($polaczenie, $zapytanie2);
+        while ($wiersz = mysqli_fetch_array($wynik2)) {
+            echo "<img src='" . $wiersz['plik'] . "' alt='" . $wiersz['nazwa'] . "' class='miniatury'>";
+        }
+        mysqli_close($polaczenie);
+        ?>
+    </section>
+    <footer id="stopka1">
+        <h3>Kontakt</h3>
+        <ul>
+            <li>Zadzwoń do nas: 111 222 333</li>
+            <li><a href="mailto:korona@gory.pl">Napisz do nas</a></li>
+        </ul>
+    </footer>
+    <footer id="stopka2">
+        <h3>&copy; Wykonane przez: Krystian Klekowski</h3>
+    </footer>
+</body>
+</html>
